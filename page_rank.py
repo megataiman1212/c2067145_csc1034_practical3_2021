@@ -91,9 +91,29 @@ def distribution_page_rank(graph, args):
     # Obtain a list of all source nodes
     nodes = list(graph.keys())
     # Create a dictionary to store probablity and all source nodes
-    node_probality = {}
+    node_prob = {}
     # Create a loop to assign each node to default probability value
-    node_probality[node] = 1/len(nodes)
+    node_prob[node] = 1/len(nodes)
+    for step in range(args.steps):
+        # Create a dictionary to store next nodes and probabilities
+        next_prob = {}
+        # Assign node probability as 0
+        for node in nodes:
+            next_prob[node] = 0
+
+        for node in nodes:
+            # Acquire targets from nodes and calculate p
+            targets = graph[node]
+            p = node_prob[node]/len(targets)
+
+        # From current nodes, loop through each URL and update node probability
+        for outURL in targets:
+            next_prob[outURL] += p
+
+        node_prob = next_prob
+    return node_prob
+
+
 
 
 
