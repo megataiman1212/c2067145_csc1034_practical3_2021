@@ -1,9 +1,9 @@
+import random
 import sys
 import os
 import time
 import argparse
 from progress import Progress
-
 
 def load_graph(args):
     """Load graph from text file
@@ -14,17 +14,32 @@ def load_graph(args):
     Returns:
     A dict mapling a URL (str) to a list of target URLs (str).
     """
+    # Create an empty dictionary to store target URLs (as nodes)
+    dictionary = {}
     # Iterate through the file line by line
     for line in args.datafile:
-        # And split each line into two URLs
+        # And split each line into two URLs (line.split splits the line between URLs in school_web.txt into node and target)
         node, target = line.split()
-        raise RuntimeError("This function is not implemented yet.")
+        # Checks if the URL is in the current dictionary keys, if true, append target to the current values
+        if node is dictionary.keys():
+            dictionary[node].append(target)
+        # Else, a new pair is made with the current node and target
+        else:
+            dictionary[node] = [target]
+    return dictionary
 
 
 def print_stats(graph):
         """Print number of nodes and edges in the given graph"""
-        raise RuntimeError("This function is not implemented yet.")
+        # Count the length/characters of the graph
+        nodes = len(graph)
+        edges = 0
+        for targetURLs in graph.values():
+            edges = edges + len(targetURLs)
 
+        # Prints stats of the lengths of nodes/ edges
+        print(f'Nodes: ', nodes)
+        print(f'Edges: ', edges)
 
 def stochastic_page_rank(graph, args):
     """Stochastic PageRank estimation
@@ -40,7 +55,28 @@ def stochastic_page_rank(graph, args):
     a random walk that starts on a random node will after n_steps end
     on each node of the given graph.
     """
-    raise RuntimeError("This function is not implemented yet.")
+    # List out nodes as a list
+    nodes = list(graph.keys())
+    # Create an empty dictionary for nodes and hitcount
+    hitcount = {}
+
+    # Create a loop for nodes in nodes, starting the dictionary value with 0
+    for node in nodes:
+        hitcount[node] = 0
+
+    # Select a random node, and store it in 'nodes' variable
+    for repetition in range(args.repeats):
+        current_node = random.choice(nodes)
+
+    # Select random node from target nodes in txt file
+    for step in range(args.step):
+        current_node = random.choice(graph[current_node])
+
+    hitcount[current_node] += 1/args.repeats
+
+
+
+
 
 
 def distribution_page_rank(graph, args):
