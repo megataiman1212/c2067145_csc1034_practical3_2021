@@ -6,14 +6,7 @@ import argparse
 from progress import Progress
 
 def load_graph(args):
-    """Load graph from text file
 
-    Parameters:
-    args -- arguments named tuple
-
-    Returns:
-    A dict mapling a URL (str) to a list of target URLs (str).
-    """
     # Create an empty dictionary to store target URLs (as nodes)
     dictionary = {}
     # Iterate through the file line by line
@@ -43,19 +36,7 @@ def print_stats(graph):
         print(f'Edges: ', edges)
 
 def stochastic_page_rank(graph, args):
-    """Stochastic PageRank estimation
 
-    Parameters:
-    graph -- a graph object as returned by load_graph()
-    args -- arguments named tuple
-
-    Returns:
-    A dict that assigns each page its hit frequency
-
-    This function estimates the Page Rank by counting how frequently
-    a random walk that starts on a random node will after n_steps end
-    on each node of the given graph.
-    """
     # List out nodes as a list
     nodes = list(graph.keys())
     # Create an empty dictionary for nodes and hitcount
