@@ -19,6 +19,7 @@ def load_graph(args):
     # Iterate through the file line by line
     for line in args.datafile:
         # And split each line into two URLs (line.split splits the line between URLs in school_web.txt into node and target)
+        # Tells python that the line in between URLs is split into node and targey
         node, target = line.split()
         # Checks if the URL is in the current dictionary keys, if true, append target to the current values
         if node is dictionary.keys():
@@ -71,8 +72,8 @@ def stochastic_page_rank(graph, args):
     # Select random node from target nodes in txt file
     for step in range(args.step):
         current_node = random.choice(graph[current_node])
-
-    hitcount[current_node] += 1/args.repeats
+        hitcount[current_node] += 1/args.repeats
+    return hitcount
 
 
 
