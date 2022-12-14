@@ -75,11 +75,6 @@ def stochastic_page_rank(graph, args):
         hitcount[current_node] += 1/args.repeats
     return hitcount
 
-
-
-
-
-
 def distribution_page_rank(graph, args):
     """Probabilistic PageRank estimation
 
@@ -93,7 +88,13 @@ def distribution_page_rank(graph, args):
     This function estimates the Page Rank by iteratively calculating
     the probability that a random walker is currently on any node.
     """
-    raise RuntimeError("This function is not implemented yet.")
+    # Obtain a list of all source nodes
+    nodes = list(graph.keys())
+    # Create a dictionary to store probablity and all source nodes
+    node_probality = {}
+    # Create a loop to assign each node to default probability value
+    node_probality[node] = 1/len(nodes)
+
 
 
 parser = argparse.ArgumentParser(description="Estimates page ranks from link information")
