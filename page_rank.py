@@ -76,24 +76,15 @@ def stochastic_page_rank(graph, args):
     return hitcount
 
 def distribution_page_rank(graph, args):
-    """Probabilistic PageRank estimation
 
-    Parameters:
-    graph -- a graph object as returned by load_graph()
-    args -- arguments named tuple
-
-    Returns:
-    A dict that assigns each page its probability to be reached
-
-    This function estimates the Page Rank by iteratively calculating
-    the probability that a random walker is currently on any node.
-    """
     # Obtain a list of all source nodes
     nodes = list(graph.keys())
     # Create a dictionary to store probablity and all source nodes
     node_prob = {}
     # Create a loop to assign each node to default probability value
-    node_prob[node] = 1/len(nodes)
+    for node in nodes:
+        node_prob[node] = 1/len(nodes)
+
     for step in range(args.steps):
         # Create a dictionary to store next nodes and probabilities
         next_prob = {}
