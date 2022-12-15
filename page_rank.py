@@ -6,22 +6,20 @@ import argparse
 from progress import Progress
 
 def load_graph(args):
-
     # Create an empty dictionary to store target URLs (as nodes)
     dictionary = {}
     # Iterate through the file line by line
     for line in args.datafile:
         # And split each line into two URLs (line.split splits the line between URLs in school_web.txt into node and target)
-        # Tells python that the line in between URLs is split into node and targey
+        # Tells python that the line in between URLs is split into node and target
         node, target = line.split()
         # Checks if the URL is in the current dictionary keys, if true, append target to the current values
-        if node is dictionary.keys():
+        if node in dictionary.keys():
             dictionary[node].append(target)
         # Else, a new pair is made with the current node and target
         else:
             dictionary[node] = [target]
     return dictionary
-
 
 def print_stats(graph):
         """Print number of nodes and edges in the given graph"""
@@ -32,8 +30,8 @@ def print_stats(graph):
             edges = edges + len(targetURLs)
 
         # Prints stats of the lengths of nodes/ edges
-        print(f'Nodes: ', nodes)
-        print(f'Edges: ', edges)
+        print(f'Nodes: {nodes}')
+        print(f'Edges: {edges}')
 
 def stochastic_page_rank(graph, args):
 
@@ -51,7 +49,7 @@ def stochastic_page_rank(graph, args):
         current_node = random.choice(nodes)
 
     # Select random node from target nodes in txt file
-    for step in range(args.step):
+    for step in range(args.steps):
         current_node = random.choice(graph[current_node])
         hitcount[current_node] += 1/args.repeats
     return hitcount
@@ -73,14 +71,14 @@ def distribution_page_rank(graph, args):
         for node in nodes:
             next_prob[node] = 0
 
-        for node in nodes:
-            # Acquire targets from nodes and calculate p
-            targets = graph[node]
-            p = node_prob[node]/len(targets)
+    for node in nodes:
+        # Acquire targets from nodes and calculate p
+        targets = graph[node]
+        p = node_prob[node]/len(targets)
 
         # From current nodes, loop through each URL and update node probability
-        for outURL in targets:
-            next_prob[outURL] += p
+    for outURL in targets:
+        next_prob[outURL] += p
 
         node_prob = next_prob
     return node_prob
